@@ -260,4 +260,33 @@ export const featuredGames = {
   718: {
     summary: `#13 Wake Forest delivered one of the most staggering blowouts of the entire 2026 season, dismantling SMU 49–7 in Dallas in a game that was effectively over before halftime. Wake opened the scoring with 14 first-quarter points, then absolutely detonated for a stunning 28-point second quarter — building an absurd 42–0 halftime advantage. SMU had no answer for the Deacons at any point, their lone score not coming until garbage time in the third quarter. Wake's defense held the Mustangs completely scoreless through the first half while the offense operated in a different stratosphere. The 42-point margin at the break stopped the college football world on a Saturday afternoon and sent an unmistakable message: Wake Forest is a legitimate contender down the stretch.`,
   },
+
+  // ── Week 13: Nov 21 ──────────────────────────────────────────────────────
+  // ESPN GameDay: #4 UCLA at Michigan (Ann Arbor, MI — The Big House)
+  789: {
+    gameDay: true,
+    summary: `College GameDay came to the Big House for one of the most explosive results of the entire 2026 season — #4 UCLA entered Ann Arbor and left with their playoff hopes in tatters after Michigan delivered a stunning 18–16 overtime victory. The two teams were inseparable all afternoon, playing to a 3–3 halftime draw before each scoring 7 in a tense fourth quarter to force overtime at 10–10. The extra period was a heart-stopper: UCLA scored 6 to seemingly take control, but Michigan answered with 8 — including the game-winner in a moment that sent the Big House into absolute pandemonium. For UCLA, dropping from #4 with a loss to an unranked Michigan squad is a catastrophic result that reshapes the entire College Football Playoff picture. For Michigan, it may be the biggest win of their season.`,
+  },
+
+  // FOX Big Noon: #1 Georgia at South Carolina (Columbia, SC)
+  769: {
+    bigNoon: true,
+    summary: `FOX's Big Noon Kickoff sent #1 Georgia on the road to Columbia for a rivalry test against South Carolina, and the Bulldogs passed it in emphatic fashion — controlling the game from start to finish in a 34–6 road win that only reinforced their grip on the nation's top ranking. The teams traded early field goals to open the scoring, but Georgia gradually pulled away with 7 second-quarter points and then completely shut the Gamecocks out over the final two quarters. Georgia's offense found the end zone twice in the fourth quarter while their defense held South Carolina scoreless after halftime. The 28-point final margin told the full story: on the road against a motivated SEC opponent, the Bulldogs were never in real danger.`,
+  },
+
+  // ABC Night: #8 Indiana at Washington (Seattle, WA)
+  796: {
+    abcNight: true,
+    summary: `The ABC Saturday night showcase in Seattle produced one of the year's most dramatic results — #8 Indiana battled Washington through four quarters and overtime before the Huskies escaped with a 27–24 overtime victory that ended Indiana's remarkable playoff run. Indiana roared out to a 14–0 first-quarter lead and carried a 17–14 advantage into the fourth quarter before Washington tied it with 10 fourth-quarter points to force overtime. In OT, Indiana could not find the end zone, and Washington drilled a field goal to close out the stunning result, 27–24. For Indiana, it was a devastating fall — entering the week at #8, the Hoosiers now face serious questions about their playoff viability. For Washington, an overtime win over a top-10 team at home is exactly the kind of statement victory a program remembers.`,
+  },
+
+  // NAIL-BITER: #2 Utah at TCU (Fort Worth, TX)
+  779: {
+    summary: `#2 Utah appeared to have cruise control in Fort Worth, building a 17–0 lead through three quarters, before TCU's offense suddenly came alive to make the second half a genuine scare. The Horned Frogs erupted for 14 third-quarter points to trim the deficit to three and had the energy of a stadium ready to witness something historic. Utah refused to yield — the Utes' offense completely took over in the fourth quarter, pouring in 21 unanswered points to put the game away 38–17. The final score looked comfortable, but the third-quarter comeback attempt reminded everyone that #2 Utah is not unbeatable. They survived the scare and head into rivalry week in firm control of their playoff destiny.`,
+  },
+
+  // UPSET: #14 Ohio State at Nebraska (Lincoln, NE)
+  792: {
+    summary: `Nebraska authored one of the biggest upsets of the 2026 season, stunning #14 Ohio State 31–28 in Lincoln in a game the Cornhuskers seized control of early and refused to let go. Nebraska struck for 7 in the first quarter and then exploded for 14 in the second to build a commanding 21–7 halftime lead. Ohio State mounted a steady comeback through the third and fourth quarters — scoring 7 in each frame to tie it at 21–21 — but Nebraska answered with 10 fourth-quarter points to put it away. The Buckeyes' final score of 7 in the fourth was not enough, and Nebraska held on for the 31–28 final. For Ohio State, an enormous road loss to an unranked program crushes whatever playoff hopes remained. Nebraska's win over a top-15 team is a signature moment for the program.`,
+  },
 };
