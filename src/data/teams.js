@@ -227,7 +227,7 @@ export const teams = [
 { id:'lib', name:"Liberty", conf:"CUSA", color:"#A6192E", rating:56, 
   logo: "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png", 
   description: "The Liberty Flames have rapidly become a Group of 5 powerhouse in Lynchburg, Virginia. Their eagle mascot, Sparky, brings the heat to the sidelines." },
-{ id:'latech', name:"Louisiana Tech", conf:"CUSA", color:"#002F8B", rating:60, 
+{ id:'latech', name:"Louisiana Tech", conf:"Sun Belt", color:"#002F8B", rating:60,
   logo: "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png", 
   description: "The Louisiana Tech Bulldogs play their brand of football in Ruston. They are represented by their beloved mascot, Champ the Bulldog." },
 { id:'mtsu', name:"Middle Tennessee", conf:"CUSA", color:"#0066CC", rating:51, 
@@ -2044,6 +2044,20 @@ export const masterSchedule = [
   { id: 889, date: "Nov 28", away: "nmsu", home: "mtsu", location: "Murfreesboro, TN", time: "TBD" },
   { id: 890, date: "Nov 28", away: "marsh", home: "ulm", location: "Monroe, LA", time: "TBD" },
   { id: 891, date: "Nov 28", away: "usm", home: "odu", location: "Norfolk, VA", time: "TBD" },
+
+  // --- CONFERENCE CHAMPIONSHIP GAMES (DEC 4-5) ---
+  // Friday, Dec 4
+  { id: 893, date: "Dec 4", away: "jax",              home: "lib",   location: "Lynchburg, VA",    time: "7:00 PM ET",  ccg: true, conf: "CUSA" },
+  { id: 894, date: "Dec 4", away: "latech",           home: "gaso",  location: "Statesboro, GA",   time: "7:00 PM ET",  ccg: true, conf: "Sun Belt" },
+  { id: 895, date: "Dec 4", away: "ttu",              home: "utah",  location: "Arlington, TX",    time: "8:00 PM ET",  ccg: true, conf: "Big 12" },
+  { id: 896, date: "Dec 4", away: "sdsu",             home: "bsu",   location: "Boise, ID",        time: "8:00 PM ET",  ccg: true, conf: "Pac-12" },
+  { id: 897, date: "Dec 4", away: "x_northdakotastate", home: "unm", location: "Albuquerque, NM",  time: "9:00 PM ET",  ccg: true, conf: "Mountain West" },
+  // Saturday, Dec 5
+  { id: 898, date: "Dec 5", away: "wake",             home: "mia",   location: "Charlotte, NC",    time: "12:00 PM ET", ccg: true, conf: "ACC" },
+  { id: 899, date: "Dec 5", away: "buff",             home: "toledo",location: "Detroit, MI",      time: "12:00 PM ET", ccg: true, conf: "MAC" },
+  { id: 900, date: "Dec 5", away: "tex",              home: "uga",   location: "Atlanta, GA",      time: "4:00 PM ET",  ccg: true, conf: "SEC" },
+  { id: 901, date: "Dec 5", away: "ind",              home: "ucla",  location: "Indianapolis, IN", time: "8:00 PM ET",  ccg: true, conf: "Big Ten" },
+  { id: 902, date: "Dec 5", away: "unt",              home: "utsa",  location: "San Antonio, TX",  time: "8:00 PM ET",  ccg: true, conf: "American" },
 
   // --- WEEK 15 (STANDALONE) ---
   { id: 892, date: "Dec 12", away: "navy", home: "army", location: "Landover, MD", time: "TBD" }

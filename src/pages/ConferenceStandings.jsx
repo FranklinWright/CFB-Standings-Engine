@@ -90,10 +90,17 @@ function ConferenceStandings({ teams, schedule, results }) {
       if (homeTeam && awayTeam && homeTeam.conf === awayTeam.conf) {
         if (winT) winT.confWins++;
         if (lossT) lossT.confLosses++;
-        // Record H2H
         if (!h2hWins[winnerId]) h2hWins[winnerId] = {};
         h2hWins[winnerId][loserId] = true;
       }
+    });
+
+    // Official CCG participants by conference (pinned to top 2 in standings)
+    const officialCCGTeams = {};
+    schedule.filter(g => g.ccg).forEach(g => {
+      if (!officialCCGTeams[g.conf]) officialCCGTeams[g.conf] = new Set();
+      officialCCGTeams[g.conf].add(g.home);
+      officialCCGTeams[g.conf].add(g.away);
     });
 
     const popularityOrder = [
@@ -108,26 +115,30 @@ function ConferenceStandings({ teams, schedule, results }) {
       return (iA === -1 ? 99 : iA) - (iB === -1 ? 99 : iB);
     });
 
+    const sortTeams = (a, b, conf) => {
+      // Pin official CCG teams to top 2
+      const aInCCG = officialCCGTeams[conf]?.has(a.id) ?? false;
+      const bInCCG = officialCCGTeams[conf]?.has(b.id) ?? false;
+      if (aInCCG && !bInCCG) return -1;
+      if (!aInCCG && bInCCG) return 1;
+      // Normal sort within each group
+      if (b.confWins !== a.confWins) return b.confWins - a.confWins;
+      if (a.confLosses !== b.confLosses) return a.confLosses - b.confLosses;
+      if (h2hWins[a.id]?.[b.id]) return -1;
+      if (h2hWins[b.id]?.[a.id]) return 1;
+      const aPct = a.wins / ((a.wins + a.losses) || 1);
+      const bPct = b.wins / ((b.wins + b.losses) || 1);
+      if (Math.abs(bPct - aPct) > 0.001) return bPct - aPct;
+      return b.rating - a.rating;
+    };
+
     return sortedConfs.map(conf => ({
       name: conf,
       hasCCG: CCG_CONFS.has(conf),
+      ccgTeams: officialCCGTeams[conf] || new Set(),
       teams: stats
         .filter(t => t.conf === conf)
-        .sort((a, b) => {
-          // 1. Conference wins
-          if (b.confWins !== a.confWins) return b.confWins - a.confWins;
-          // 2. Conference losses (fewer = better)
-          if (a.confLosses !== b.confLosses) return a.confLosses - b.confLosses;
-          // 3. H2H (did one beat the other in conference play?)
-          if (h2hWins[a.id]?.[b.id]) return -1;
-          if (h2hWins[b.id]?.[a.id]) return 1;
-          // 4. Overall win percentage
-          const aPct = a.wins / ((a.wins + a.losses) || 1);
-          const bPct = b.wins / ((b.wins + b.losses) || 1);
-          if (Math.abs(bPct - aPct) > 0.001) return bPct - aPct;
-          // 5. Rating as final fallback
-          return b.rating - a.rating;
-        }),
+        .sort((a, b) => sortTeams(a, b, conf)),
     }));
   }, [teams, schedule, results]);
 
@@ -191,6 +202,7 @@ function ConferenceStandings({ teams, schedule, results }) {
 
               {conf.teams.map((team, index) => {
                 const isCCGBubble = conf.hasCCG && index === 2;
+                const isInCCG = conf.ccgTeams.has(team.id);
                 return (
                   <React.Fragment key={team.id}>
                     {/* Divider after #2 to show CCG cutline */}
@@ -222,7 +234,7 @@ function ConferenceStandings({ teams, schedule, results }) {
                           </div>
                         )}
 
-                        <div className="flex items-center gap-1.5 truncate">
+                        <div className="flex items-center gap-1.5 flex-wrap truncate">
                           {nationalRanks[team.id] <= 25 && (
                             <span className="font-black text-slate-900 text-xs">#{nationalRanks[team.id]}</span>
                           )}

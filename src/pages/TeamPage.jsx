@@ -86,7 +86,8 @@ function TeamPage({ teams, schedule, results, onPick, playoffData, liveResults =
   }, [schedule, liveResults, teamId]);
 
   const teamGames = useMemo(() => {
-    const regGames = schedule.filter(g => g.home === teamId || g.away === teamId);
+    // Exclude CCG games from regular schedule — they appear via playoffData.ccGames instead
+    const regGames = schedule.filter(g => (g.home === teamId || g.away === teamId) && !g.ccg);
     let postGames = [];
     if (playoffData && playoffData.games) {
       postGames = playoffData.games.filter(g => g.home === teamId || g.away === teamId).map(g => ({ ...g, date: g.isCCG ? 'CHAMPIONSHIP' : g.isBowl ? 'BOWL GAME' : 'PLAYOFF' }));

@@ -30,6 +30,7 @@ const DATE_TO_WEEK = {
   'Nov 10': '12', 'Nov 11': '12', 'Nov 12': '12', 'Nov 13': '12', 'Nov 14': '12',
   'Nov 17': '13', 'Nov 18': '13', 'Nov 19': '13', 'Nov 20': '13', 'Nov 21': '13',
   'Nov 24': '14', 'Nov 27': '14', 'Nov 28': '14',
+  'Dec 4': '15', 'Dec 5': '15',
 };
 
 // Build pre-game rank maps keyed by week — CFP preferred, AP as fallback

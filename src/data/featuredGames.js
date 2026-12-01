@@ -289,4 +289,33 @@ export const featuredGames = {
   792: {
     summary: `Nebraska authored one of the biggest upsets of the 2026 season, stunning #14 Ohio State 31–28 in Lincoln in a game the Cornhuskers seized control of early and refused to let go. Nebraska struck for 7 in the first quarter and then exploded for 14 in the second to build a commanding 21–7 halftime lead. Ohio State mounted a steady comeback through the third and fourth quarters — scoring 7 in each frame to tie it at 21–21 — but Nebraska answered with 10 fourth-quarter points to put it away. The Buckeyes' final score of 7 in the fourth was not enough, and Nebraska held on for the 31–28 final. For Ohio State, an enormous road loss to an unranked program crushes whatever playoff hopes remained. Nebraska's win over a top-15 team is a signature moment for the program.`,
   },
+
+  // ── Week 14: Rivalry Weekend (Nov 24–28) ─────────────────────────────────
+  // THANKSGIVING: #3 Texas at Texas A&M (College Station, TX — Kyle Field)
+  825: {
+    summary: `#3 Texas controlled the Thanksgiving rivalry in College Station from start to finish, handing Texas A&M a 16–6 defeat in a game that was never really in doubt. The Longhorns drew first blood with a third-quarter field goal to take a 3–0 lead into halftime and kept building through the second half. Texas added 7 in the third quarter and 3 more in the fourth to put the game away 16–6 as the Aggie offense generated almost nothing through three quarters. For Texas, it was exactly the kind of focused Thanksgiving performance a top-5 program needs heading into rivalry week — systematic, disciplined, and never giving A&M any runway to build momentum. The Longhorns enter the final stretch of the regular season with their playoff credentials fully intact.`,
+  },
+
+  // ESPN GameDay: Auburn at #6 Alabama (Tuscaloosa, AL — Bryant-Denny Stadium)
+  835: {
+    gameDay: true,
+    summary: `College GameDay was at Bryant-Denny Stadium for the Iron Bowl, and Auburn delivered one of the most dramatic results of the entire 2026 season — staging a stunning fourth-quarter comeback to knock off #6 Alabama 30–23. Auburn came out on fire, scoring 14 first-quarter points to silence the home crowd and shock the country. Alabama turned the game on its head with a ferocious 20-point second quarter, erasing the deficit and taking a 20–14 halftime lead. The Tide extended to 23–14 heading into the fourth quarter and looked every bit the part of a team ready to close out a rival. Then Auburn did something that will be replayed for years: the Tigers scored 9 unanswered fourth-quarter points — completely blanking Alabama in the final 15 minutes — to pull off the 30–23 Iron Bowl upset. For Alabama, the collapse on their home field against an unranked Auburn squad is as devastating as it gets. For Auburn, this is the win that defines their season.`,
+  },
+
+  // DOMINANT: Georgia Tech at #1 Georgia (Athens, GA — Sanford Stadium)
+  837: {
+    summary: `#1 Georgia turned the Clean Old-Fashioned Hate into one of the most lopsided rivalry performances in college football history, dismantling Georgia Tech 63–0 in a shutout so complete it barely seemed real. The Bulldogs came out with overwhelming force — scoring 14 in the opening quarter, then absolutely detonating for 21 more in the second to build a stunning 35–0 halftime lead. Georgia Tech's offense was completely paralyzed from the first snap: not a single point in the first half, and not a single point all game. Georgia added 14 in the third and another 14 in the fourth, putting on a clinic from whistle to whistle. The 63-point final stands as a statement about where Georgia is relative to the rest of the country — and a shutout of this magnitude against a conference rival will only cement their hold on the #1 ranking as the College Football Playoff approaches.`,
+  },
+
+  // FOX Big Noon: Michigan at #21 Ohio State (Columbus, OH — Ohio Stadium)
+  860: {
+    bigNoon: true,
+    summary: `FOX's Big Noon Kickoff brought The Game to Columbus, and Ohio State delivered one of the most historically dominant performances in the rivalry's storied history — shutting out Michigan 45–0 in a complete demolition that left no doubt about the gap between these programs in 2026. The Buckeyes scored in every quarter — 7 in the first, 14 in the second to build a commanding 21–0 halftime lead, then 10 in the third and 14 more in the fourth to reach the final 45–0. Michigan never found a path to the end zone. Not in the first half. Not after halftime. Not in the fourth quarter. A complete shutout in The Game, in the Shoe, with the country watching. For Ohio State, it was the kind of statement rivalry performance that energizes an entire program heading into the postseason. For Michigan, the shutout in one of college football's most storied matchups will sting long after the final whistle.`,
+  },
+
+  // ABC Night: #15 USC at #9 UCLA (Pasadena, CA — Rose Bowl)
+  863: {
+    abcNight: true,
+    summary: `The ABC Saturday night showcase delivered a Crosstown Classic blowout — #15 USC dismantled #9 UCLA 45–10 at the Rose Bowl in a performance that was never close from the opening snap. USC came out like a team with something to prove, scoring 14 first-quarter points before halftime struck with the Trojans already up 28–3 — four touchdowns to a single field goal from the home side. UCLA simply had no answers: their offense managed only a first-quarter field goal through three quarters, unable to generate anything against USC's defense. The Trojans added 7 more in the third and 10 in the fourth to reach the 45–10 final, with UCLA's lone touchdown coming on a garbage-time drive. For USC, the dominant rivalry win over a top-10 UCLA squad is the signature performance of their season. For the Bruins, losing by 35 to a crosstown rival after entering as the higher-ranked team is a stunning collapse with playoff implications.`,
+  },
 };

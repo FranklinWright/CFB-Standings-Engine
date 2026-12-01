@@ -16,7 +16,8 @@ export const DATE_TO_WEEK = {
   'Nov 10': 11, 'Nov 11': 11, 'Nov 12': 11, 'Nov 13': 11, 'Nov 14': 11,
   'Nov 17': 12, 'Nov 18': 12, 'Nov 19': 12, 'Nov 20': 12, 'Nov 21': 12,
   'Nov 24': 13, 'Nov 27': 13, 'Nov 28': 13,
-  'Dec 12': 15,
+  'Dec 4': 14, 'Dec 5': 14,
+  'Dec 12': 14,
 };
 
 const MONTHS = { Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11 };
@@ -45,14 +46,14 @@ export function isPastDate(dateStr) {
 
 export function getWeekLabel(week) {
   if (week === 0) return 'Kickoff';
-  if (week === 15) return 'CCG Week';
+  if (week === 14) return 'CCG Week';
   return `Week ${week}`;
 }
 
 // Short label for compact week selector tabs
 export function getWeekShortLabel(week) {
   if (week === 0) return 'Wk 0';
-  if (week === 15) return 'CCG';
+  if (week === 14) return 'CCG';
   return `Wk ${week}`;
 }
 

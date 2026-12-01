@@ -469,7 +469,18 @@ function App() {
     const ccGames = [];
     const confChamps = [];
 
+    // Official CCG games defined in masterSchedule (ccg: true) take priority
+    const officialCCGs = masterSchedule.filter(g => g.ccg === true);
+    const officialCCGConfs = new Set(officialCCGs.map(g => g.conf));
+
+    officialCCGs.forEach(game => {
+      ccGames.push({ id: game.id, round: 0, name: `${game.conf} Championship`, detail: game.location || 'Neutral Site', home: game.home, away: game.away, isCCG: true });
+      if (effectiveResults[game.id]) confChamps.push(stats.find(t => t.id === effectiveResults[game.id]));
+    });
+
+    // Auto-generate only for conferences without an official CCG game
     confs.forEach(conf => {
+      if (officialCCGConfs.has(conf)) return;
       const confTeams = stats.filter(t => t.conf === conf).sort((a, b) => b.confWins - a.confWins || b.wins - a.wins || b.rating - a.rating);
       if (confTeams.length >= 2) {
         const gameId = `cc_${conf.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}`;
