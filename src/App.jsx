@@ -28,6 +28,7 @@ import PlayoffBracket from './pages/PlayoffBracket';
 import NotFound from './pages/NotFound';
 import Schedule from './pages/Schedule';
 import GamePage from './pages/GamePage';
+import WinChain from './pages/WinChain';
 
 /**
  * ScrollToTop Component
@@ -148,6 +149,7 @@ function Navigation({ setShowModal, resetAllPicks, teams, results, masterSchedul
             <Link to="/standings" onClick={() => setIsMobileMenuOpen(false)} className="text-slate-500 hover:text-[#25bee8] transition-all py-2 sm:py-0 border-b border-gray-100 sm:border-none w-full">Standings</Link>
             <Link to="/teams" onClick={() => setIsMobileMenuOpen(false)} className="text-slate-500 hover:text-[#25bee8] transition-all py-2 sm:py-0 border-b border-gray-100 sm:border-none w-full">Teams</Link>
             <Link to="/postseason" onClick={() => setIsMobileMenuOpen(false)} className="text-slate-500 hover:text-[#25bee8] transition-all py-2 sm:py-0 border-b border-gray-100 sm:border-none w-full">Postseason</Link>
+            <Link to="/chain" onClick={() => setIsMobileMenuOpen(false)} className="text-slate-500 hover:text-[#25bee8] transition-all py-2 sm:py-0 border-b border-gray-100 sm:border-none w-full">Chain</Link>
           </div>
 
           {/* Autocomplete Search Bar */}
@@ -609,7 +611,8 @@ function App() {
         
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home teams={teams} schedule={masterSchedule} results={effectiveResults} liveResults={liveResultsData} />} />
+            <Route path="/chain" element={<WinChain teams={teams} schedule={masterSchedule} liveResults={liveResultsData} />} />
             <Route path="/poll" element={<Poll teams={teams} schedule={masterSchedule} results={effectiveResults} />} />
             <Route path="/schedule" element={<Schedule teams={teams} schedule={masterSchedule} results={effectiveResults} onPick={handlePick} liveResults={liveResultsData} />} />
             <Route path="/standings" element={<ConferenceStandings teams={teams} schedule={masterSchedule} results={effectiveResults} />} />
