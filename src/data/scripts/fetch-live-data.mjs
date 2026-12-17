@@ -195,20 +195,23 @@ function matchTeamId(cfbdSchool, appTeams) {
 async function fetchAPPoll(week) {
   console.log(`  Fetching AP Poll rankings (week ${week ?? 'latest'})...`);
   const weekParam = week ? `&week=${week}` : '';
-  const data = await cfbd(`/rankings?year=${YEAR}&seasonType=regular${weekParam}`);
+  const [regular, postData] = await Promise.all([
+    cfbd(`/rankings?year=${YEAR}&seasonType=regular${weekParam}`).catch(() => []),
+    cfbd(`/rankings?year=${YEAR}&seasonType=postseason`).catch(() => []),
+  ]);
+  const data = [...(regular || []), ...(postData || [])];
 
-  if (!data || data.length === 0) {
-    // Try preseason
-    const preData = await cfbd(`/rankings?year=${YEAR}&seasonType=postseason`);
-    if (!preData || preData.length === 0) {
-      console.warn('  No AP Poll data returned from CFBD API yet.');
-      return null;
-    }
-    data.push(...preData);
+  if (!data.length) {
+    console.warn('  No AP Poll data returned from CFBD API yet.');
+    return null;
   }
 
-  // Get the most recent week available
-  const latest = [...data].sort((a, b) => b.week - a.week)[0];
+  // Prefer postseason if available (post-CCG final), otherwise latest regular week
+  const postEntries = data.filter(d => d.seasonType === 'postseason');
+  const latest = postEntries.length
+    ? [...postEntries].sort((a, b) => b.week - a.week)[0]
+    : [...data].sort((a, b) => b.week - a.week)[0];
+
   const apEntry = latest?.polls?.find(p => p.poll === 'AP Top 25');
   if (!apEntry) {
     console.warn('  AP Top 25 poll not found in response.');
@@ -228,17 +231,23 @@ async function fetchAPPoll(week) {
 async function fetchCFPRankings(week) {
   console.log(`  Fetching CFP Rankings (week ${week ?? 'latest'})...`);
   const weekParam = week ? `&week=${week}` : '';
-  const data = await cfbd(`/rankings?year=${YEAR}&seasonType=regular${weekParam}`);
+  const [regular, postData] = await Promise.all([
+    cfbd(`/rankings?year=${YEAR}&seasonType=regular${weekParam}`).catch(() => []),
+    cfbd(`/rankings?year=${YEAR}&seasonType=postseason`).catch(() => []),
+  ]);
+  const data = [...(regular || []), ...(postData || [])];
 
-  if (!data || data.length === 0) {
+  if (!data.length) {
     console.warn('  No rankings data returned for CFP.');
     return null;
   }
 
-  // Get the most recent week
-  const latest = [...data].sort((a, b) => b.week - a.week)[0];
+  // Prefer postseason (final CFP selection) over regular season
+  const postEntries = data.filter(d => d.seasonType === 'postseason');
+  const latest = postEntries.length
+    ? [...postEntries].sort((a, b) => b.week - a.week)[0]
+    : [...data].sort((a, b) => b.week - a.week)[0];
 
-  // CFP committee rankings — name as returned by CFBD API
   const cfpEntry = latest?.polls?.find(p =>
     p.poll === 'Playoff Committee Rankings' ||
     p.poll === 'FBS Playoff Rankings' ||
@@ -262,8 +271,12 @@ async function fetchCFPRankings(week) {
 // ---------------------------------------------------------------------------
 async function fetchGameResults() {
   console.log(`  Fetching ${YEAR} game results...`);
-  const games = await cfbd(`/games?year=${YEAR}&seasonType=regular`);
-  return games.filter(g => g.completed && g.homePoints != null && g.awayPoints != null);
+  const [regular, postseason] = await Promise.all([
+    cfbd(`/games?year=${YEAR}&seasonType=regular`),
+    cfbd(`/games?year=${YEAR}&seasonType=postseason`).catch(() => []),
+  ]);
+  const all = [...(regular || []), ...(postseason || [])];
+  return all.filter(g => g.completed && g.homePoints != null && g.awayPoints != null);
 }
 
 // ---------------------------------------------------------------------------

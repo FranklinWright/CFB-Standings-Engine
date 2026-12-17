@@ -43,6 +43,14 @@ const DAY_NAMES = {
   'Nov 17': 'Tuesday', 'Nov 18': 'Wednesday', 'Nov 19': 'Thursday', 'Nov 20': 'Friday', 'Nov 21': 'Saturday',
   'Nov 24': 'Tuesday', 'Nov 27': 'Friday', 'Nov 28': 'Saturday',
   'Dec 4': 'Friday', 'Dec 5': 'Saturday', 'Dec 12': 'Saturday',
+  'Dec 15': 'Tuesday', 'Dec 16': 'Wednesday',
+  'Dec 18': 'Friday', 'Dec 19': 'Saturday',
+  'Dec 21': 'Monday', 'Dec 22': 'Tuesday', 'Dec 23': 'Wednesday', 'Dec 24': 'Thursday',
+  'Dec 26': 'Saturday', 'Dec 28': 'Monday', 'Dec 29': 'Tuesday',
+  'Dec 30': 'Wednesday', 'Dec 31': 'Thursday',
+  'Jan 1': 'Friday', 'Jan 2': 'Saturday',
+  'Jan 14': 'Wednesday', 'Jan 15': 'Thursday',
+  'Jan 25': 'Sunday',
 };
 
 function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
@@ -108,7 +116,7 @@ function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
 
   const weekGames = useMemo(() => gamesByWeek[selectedWeek] || [], [gamesByWeek, selectedWeek]);
   const weekDates = useMemo(() => getDatesForWeek(selectedWeek), [selectedWeek]);
-  const selectorWeeks = ALL_WEEKS.filter(w => w <= 14 && gamesByWeek[w]?.length > 0);
+  const selectorWeeks = ALL_WEEKS.filter(w => gamesByWeek[w]?.length > 0);
 
   const gamesByDate = useMemo(() => {
     const map = {};
@@ -146,6 +154,8 @@ function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
     const isFinal = !!liveWinner;
     const teamUnknown = !awayTeam || !homeTeam;
     const isCCG = !!game.ccg;
+    const isCFP = !!game.cfp;
+    const isBowl = typeof game.bowl === 'string' && !game.cfp;
 
     function TeamSide({ team, side }) {
       if (!team) {
@@ -246,7 +256,7 @@ function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
       );
     }
 
-    const borderColor = isCCG ? '#25bee8' : awayTeam?.color || '#e2e8f0';
+    const borderColor = isCFP ? '#f5ce42' : isBowl ? '#f97316' : isCCG ? '#25bee8' : awayTeam?.color || '#e2e8f0';
 
     return (
       <div className="bg-white rounded-[1.5rem] shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-200 border-l-4"
@@ -277,11 +287,17 @@ function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
               <>
                 <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">vs</span>
                 <span className="text-[8px] font-bold text-slate-500 uppercase tracking-wider leading-tight">{game.date}</span>
-                {game.time && !isCCG && (
+                {game.time && !isCCG && !isCFP && !isBowl && (
                   <span className="text-[7px] text-slate-400 font-bold leading-tight">{game.time}</span>
                 )}
                 {isCCG && game.time && (
                   <span className="text-[7px] font-bold text-[#25bee8] leading-tight">{game.time}</span>
+                )}
+                {isCFP && game.time && (
+                  <span className="text-[7px] font-bold text-[#f5ce42] leading-tight">{game.time}</span>
+                )}
+                {isBowl && game.time && (
+                  <span className="text-[7px] font-bold leading-tight" style={{ color: '#f97316' }}>{game.time}</span>
                 )}
                 {!isFinal && isPastDate(game.date) && (
                   <span className="mt-1 text-[7px] font-black uppercase tracking-widest bg-slate-200 text-slate-500 px-2 py-0.5 rounded-full">
@@ -295,8 +311,8 @@ function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
           <TeamSide team={homeTeam} side="home" />
         </div>
 
-        {/* Footer — location + CCG badge */}
-        {(game.location || isCCG) && (
+        {/* Footer — location + CCG/CFP/Bowl badge */}
+        {(game.location || isCCG || isCFP || isBowl) && (
           <div className="px-4 py-2 border-t border-gray-100 flex items-center gap-2">
             {isCCG && (
               <span className="text-[7px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border shrink-0"
@@ -304,9 +320,21 @@ function Schedule({ teams, schedule, results, onPick, liveResults = {} }) {
                 🏆 {game.conf} Champ.
               </span>
             )}
+            {isCFP && game.bowl && (
+              <span className="text-[7px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border shrink-0"
+                style={{ color: '#f5ce42', borderColor: '#f5ce42' }}>
+                🏈 {game.bowl}
+              </span>
+            )}
+            {isBowl && (
+              <span className="text-[7px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border shrink-0"
+                style={{ color: '#f97316', borderColor: '#f97316' }}>
+                🏈 {game.bowl}
+              </span>
+            )}
             {game.location && (
               <>
-                {isCCG && <span className="text-slate-200 text-[8px]">·</span>}
+                {(isCCG || isCFP || isBowl) && <span className="text-slate-200 text-[8px]">·</span>}
                 <svg className="w-3 h-3 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />

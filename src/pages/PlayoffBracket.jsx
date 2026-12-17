@@ -690,10 +690,10 @@ function PlayoffBracket({ playoffData, teams, schedule = [], results, onPick }) 
                 <div className="hidden lg:block overflow-x-auto pb-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                   <div className="grid grid-cols-4 min-w-[1200px] gap-8 bg-white shadow-sm border border-slate-200 p-6 rounded-3xl">
                     <div className="flex flex-col justify-between h-[750px] py-4">
-                      <GameCard gameId="p_r1_4" />
-                      <GameCard gameId="p_r1_1" />
-                      <GameCard gameId="p_r1_2" />
-                      <GameCard gameId="p_r1_3" />
+                      <GameCard gameId={903} />
+                      <GameCard gameId={905} />
+                      <GameCard gameId={904} />
+                      <GameCard gameId={906} />
                     </div>
                     <div className="flex flex-col justify-between h-[750px] py-4">
                       <GameCard gameId="p_qf_1" />
@@ -718,8 +718,8 @@ function PlayoffBracket({ playoffData, teams, schedule = [], results, onPick }) 
                   <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-3xl">
                     <h3 className="text-base font-black uppercase text-slate-900 mb-3 pb-2 border-b border-slate-100">First Round</h3>
                     <div className="flex flex-col gap-3">
-                      <GameCard gameId="p_r1_4" /><GameCard gameId="p_r1_1" />
-                      <GameCard gameId="p_r1_2" /><GameCard gameId="p_r1_3" />
+                      <GameCard gameId={903} /><GameCard gameId={905} />
+                      <GameCard gameId={904} /><GameCard gameId={906} />
                     </div>
                   </div>
                   <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-3xl">

@@ -17,7 +17,13 @@ export const DATE_TO_WEEK = {
   'Nov 17': 12, 'Nov 18': 12, 'Nov 19': 12, 'Nov 20': 12, 'Nov 21': 12,
   'Nov 24': 13, 'Nov 27': 13, 'Nov 28': 13,
   'Dec 4': 14, 'Dec 5': 14,
-  'Dec 12': 14,
+  'Dec 12': 14, 'Dec 15': 14, 'Dec 16': 14,
+  'Dec 18': 15, 'Dec 19': 15,
+  'Dec 21': 15, 'Dec 22': 15, 'Dec 23': 15, 'Dec 24': 15,
+  'Dec 26': 16, 'Dec 28': 16, 'Dec 29': 16, 'Dec 30': 16, 'Dec 31': 16,
+  'Jan 1': 17, 'Jan 2': 17,
+  'Jan 14': 18, 'Jan 15': 18,
+  'Jan 25': 19,
 };
 
 const MONTHS = { Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11 };
@@ -27,7 +33,9 @@ function parseGameDate(dateStr) {
   const parts = dateStr.trim().split(' ');
   const month = MONTHS[parts[0]];
   if (month === undefined) return null;
-  return new Date(2026, month, parseInt(parts[1], 10));
+  // January and February bowl/playoff games fall in 2027
+  const year = month <= 1 ? 2027 : 2026;
+  return new Date(year, month, parseInt(parts[1], 10));
 }
 
 export function getGameWeek(dateStr) {
@@ -47,6 +55,11 @@ export function isPastDate(dateStr) {
 export function getWeekLabel(week) {
   if (week === 0) return 'Kickoff';
   if (week === 14) return 'CCG Week';
+  if (week === 15) return 'CFP First Round';
+  if (week === 16) return 'Bowl Week';
+  if (week === 17) return "New Year's";
+  if (week === 18) return 'CFP Semifinals';
+  if (week === 19) return 'CFP National Championship';
   return `Week ${week}`;
 }
 
@@ -54,6 +67,11 @@ export function getWeekLabel(week) {
 export function getWeekShortLabel(week) {
   if (week === 0) return 'Wk 0';
   if (week === 14) return 'CCG';
+  if (week === 15) return 'CFP R1';
+  if (week === 16) return 'Bowls';
+  if (week === 17) return "New Year's";
+  if (week === 18) return 'CFP SF';
+  if (week === 19) return 'CFP NC';
   return `Wk ${week}`;
 }
 

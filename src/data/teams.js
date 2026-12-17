@@ -2060,5 +2060,74 @@ export const masterSchedule = [
   { id: 902, date: "Dec 5", away: "unt",              home: "utsa",  location: "San Antonio, TX",  time: "8:00 PM ET",  ccg: true, conf: "American" },
 
   // --- WEEK 15 (STANDALONE) ---
-  { id: 892, date: "Dec 12", away: "navy", home: "army", location: "Landover, MD", time: "TBD" }
+  { id: 892, date: "Dec 12", away: "navy", home: "army", location: "Landover, MD", time: "TBD" },
+
+  // --- CFP FIRST ROUND (CAMPUS SITES) ---
+  { id: 903, date: "Dec 18", away: "ind",  home: "byu",  location: "Provo, UT",         time: "7:00 PM CST", cfp: true, cfpRound: 1, bowl: "Campus Site" },
+  { id: 904, date: "Dec 19", away: "iowa", home: "tenn", location: "Knoxville, TN",      time: "11:00 AM CST",cfp: true, cfpRound: 1, bowl: "Campus Site" },
+  { id: 905, date: "Dec 19", away: "bsu",  home: "tex",  location: "Austin, TX",         time: "2:30 PM CST", cfp: true, cfpRound: 1, bowl: "Campus Site" },
+  { id: 906, date: "Dec 19", away: "ttu",  home: "mia",  location: "Miami Gardens, FL",  time: "6:30 PM CST", cfp: true, cfpRound: 1, bowl: "Campus Site" },
+
+  // --- CFP QUARTERFINALS (BOWL GAMES) ---
+  { id: 907, date: "Dec 30", away: "TBD", home: "utah",  location: "Glendale, AZ",    time: "6:30 PM CST", cfp: true, cfpRound: 2, bowl: "Vrbo Fiesta Bowl" },
+  { id: 908, date: "Jan 1",  away: "TBD", home: "nd",    location: "Arlington, TX",   time: "11:00 AM CST",cfp: true, cfpRound: 2, bowl: "Goodyear Cotton Bowl Classic" },
+  { id: 909, date: "Jan 1",  away: "TBD", home: "uga",   location: "Atlanta, GA",     time: "3:00 PM CST", cfp: true, cfpRound: 2, bowl: "Chick-fil-A Peach Bowl" },
+  { id: 910, date: "Jan 1",  away: "TBD", home: "wake",  location: "Pasadena, CA",    time: "7:00 PM CST", cfp: true, cfpRound: 2, bowl: "Rose Bowl Game" },
+
+  // --- CFP SEMIFINALS ---
+  { id: 911, date: "Jan 14", away: "TBD", home: "TBD",   location: "Miami Gardens, FL",  time: "6:30 PM CST", cfp: true, cfpRound: 3, bowl: "Capital One Orange Bowl" },
+  { id: 912, date: "Jan 15", away: "TBD", home: "TBD",   location: "New Orleans, LA",    time: "6:30 PM CST", cfp: true, cfpRound: 3, bowl: "Allstate Sugar Bowl" },
+
+  // --- CFP NATIONAL CHAMPIONSHIP ---
+  { id: 913, date: "Jan 25", away: "TBD", home: "TBD",   location: "Las Vegas, NV",      time: "6:30 PM CST", cfp: true, cfpRound: 4, bowl: "CFP National Championship" },
+
+  // --- BOWL SEASON ---
+  // Dec 15
+  { id: 914, date: "Dec 15", away: "buff",   home: "unt",    location: "Frisco, TX",          time: "8:00 PM CST",  bowl: "Frisco Football Classic" },
+  // Dec 16
+  { id: 915, date: "Dec 16", away: "usa",    home: "fres",   location: "San Juan, PR",         time: "6:30 PM CST",  bowl: "San Juan Bowl" },
+  // Dec 18
+  { id: 916, date: "Dec 18", away: "conn",   home: "fau",    location: "Boca Raton, FL",       time: "10:00 AM CST", bowl: "Boca Raton Bowl" },
+  { id: 917, date: "Dec 18", away: "cin",    home: "ala",    location: "Tampa, FL",            time: "1:30 PM CST",  bowl: "Gasparilla Bowl" },
+  // Dec 21
+  { id: 918, date: "Dec 21", away: "app",    home: "mtsu",   location: "Conway, SC",           time: "10:00 AM CST", bowl: "Myrtle Beach Bowl" },
+  { id: 919, date: "Dec 21", away: "wmu",    home: "txst",   location: "Boise, ID",            time: "1:30 PM CST",  bowl: "Famous Idaho Potato Bowl" },
+  // Dec 22
+  { id: 920, date: "Dec 22", away: "del",    home: "miamiOH",location: "Bayamón, PR",          time: "12:30 PM CST", bowl: "Puerto Rico Bowl" },
+  { id: 921, date: "Dec 22", away: "toledo", home: "gaso",   location: "Orlando, FL",          time: "4:00 PM CST",  bowl: "Cure Bowl" },
+  { id: 922, date: "Dec 22", away: "asu",    home: "wash",   location: "Shreveport, LA",       time: "7:30 PM CST",  bowl: "Independence Bowl" },
+  // Dec 23
+  { id: 923, date: "Dec 23", away: "ul",     home: "jax",    location: "New Orleans, LA",      time: "1:00 PM CST",  bowl: "New Orleans Bowl" },
+  { id: 924, date: "Dec 23", away: "utsa",   home: "af",     location: "Fort Worth, TX",       time: "4:30 PM CST",  bowl: "Armed Forces Bowl" },
+  { id: 925, date: "Dec 23", away: "stan",   home: "oreSt",  location: "San Diego, CA",        time: "6:30 PM CST",  bowl: "Poinsettia Bowl" },
+  { id: 926, date: "Dec 23", away: "lib",    home: "unm",    location: "Frisco, TX",           time: "8:00 PM CST",  bowl: "Frisco Bowl" },
+  // Dec 24
+  { id: 927, date: "Dec 24", away: "wyo",    home: "tulan",  location: "Albuquerque, NM",      time: "1:30 PM CST",  bowl: "New Mexico Bowl" },
+  { id: 928, date: "Dec 24", away: "sdsu",   home: "unlv",   location: "Honolulu, HI",         time: "6:00 PM CST",  bowl: "Hawai'i Bowl" },
+  // Dec 26
+  { id: 929, date: "Dec 26", away: "uva",    home: "nw",     location: "Bronx, NY",            time: "11:00 AM CST", bowl: "Pinstripe Bowl" },
+  { id: 930, date: "Dec 26", away: "jmu",    home: "pitt",   location: "Boston, MA",           time: "1:00 PM CST",  bowl: "Fenway Bowl" },
+  { id: 931, date: "Dec 26", away: "ill",    home: "unc",    location: "Charlotte, NC",        time: "2:30 PM CST",  bowl: "Duke's Mayo Bowl" },
+  { id: 932, date: "Dec 26", away: "marsh",  home: "cmu",    location: "Mobile, AL",           time: "4:30 PM CST",  bowl: "68 Ventures Bowl" },
+  { id: 933, date: "Dec 26", away: "minn",   home: "ucf",    location: "Tempe, AZ",            time: "6:30 PM CST",  bowl: "Cactus Bowl" },
+  // Dec 28
+  { id: 934, date: "Dec 28", away: "army",   home: "vtech",  location: "Annapolis, MD",        time: "1:00 PM CST",  bowl: "Military Bowl" },
+  { id: 935, date: "Dec 28", away: "duke",   home: "ariz",   location: "San Diego, CA",        time: "4:00 PM CST",  bowl: "Holiday Bowl" },
+  // Dec 29
+  { id: 936, date: "Dec 29", away: "ecu",    home: "scar",   location: "Birmingham, AL",       time: "1:00 PM CST",  bowl: "Birmingham Bowl" },
+  { id: 937, date: "Dec 29", away: "okst",   home: "clem",   location: "Orlando, FL",          time: "4:30 PM CST",  bowl: "Pop-Tarts Bowl" },
+  { id: 938, date: "Dec 29", away: "hou",    home: "ore",    location: "San Antonio, TX",      time: "8:00 PM CST",  bowl: "Alamo Bowl" },
+  // Dec 30
+  { id: 939, date: "Dec 30", away: "lou",    home: "aub",    location: "Jacksonville, FL",     time: "10:30 AM CST", bowl: "Gator Bowl" },
+  { id: 940, date: "Dec 30", away: "psu",    home: "uk",     location: "Nashville, TN",        time: "2:00 PM CST",  bowl: "Music City Bowl" },
+  // Dec 31
+  { id: 941, date: "Dec 31", away: "fla",    home: "neb",    location: "Tampa, FL",            time: "11:00 AM CST", bowl: "ReliaQuest Bowl" },
+  { id: 942, date: "Dec 31", away: "smu",    home: "ucla",   location: "El Paso, TX",          time: "1:00 PM CST",  bowl: "Sun Bowl" },
+  { id: 943, date: "Dec 31", away: "usc",    home: "miss",   location: "Las Vegas, NV",        time: "2:45 PM CST",  bowl: "Las Vegas Bowl" },
+  { id: 944, date: "Dec 31", away: "bay",    home: "mizz",   location: "Houston, TX",          time: "6:30 PM CST",  bowl: "Texas Bowl" },
+  // Jan 2
+  { id: 945, date: "Jan 2",  away: "ou",     home: "wis",    location: "Orlando, FL",          time: "11:00 AM CST", bowl: "Citrus Bowl" },
+  { id: 946, date: "Jan 2",  away: "mem",    home: "latech", location: "University Park, TX",  time: "2:30 PM CST",  bowl: "First Responder Bowl" },
+  { id: 947, date: "Jan 2",  away: "ohio",   home: "x_northdakotastate", location: "Tucson, AZ", time: "3:30 PM CST", bowl: "Arizona Bowl" },
+  { id: 948, date: "Jan 2",  away: "isu",    home: "lsu",    location: "Memphis, TN",          time: "6:30 PM CST",  bowl: "Liberty Bowl" }
 ];

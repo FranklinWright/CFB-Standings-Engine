@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { apPoll } from '../data/apPoll';
 import { cfpPoll } from '../data/cfpPoll';
 
-function Poll({ teams, schedule, results }) {
+function Poll({ teams }) {
   const [activeTab, setActiveTab] = useState(cfpPoll.isLoaded ? 'cfp' : 'ap');
 
   // Active poll data — switches between CFP and AP
@@ -69,99 +69,6 @@ function Poll({ teams, schedule, results }) {
       .sort((a, b) => a.rank - b.rank);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedPollWeek, displayedRankings, activeTab]);
-
-  // --- Projected poll: weighted scoring model ---
-  const projectedTop25 = useMemo(() => {
-    // Conference prestige — mirrors how AP voters actually weight conferences
-    const CONF_PRESTIGE = {
-      'SEC': 1.10, 'Big Ten': 1.08,
-      'ACC': 1.03, 'Big 12': 1.03,
-      'Pac-12': 1.00, 'Independent': 1.00,
-      'American': 0.94, 'Mountain West': 0.92,
-      'Sun Belt': 0.87, 'MAC': 0.86, 'CUSA': 0.84,
-    };
-
-    // Build lookup of real poll ranks (CFP preferred over AP)
-    const ALIASES = {
-      'ole miss': 'miss', 'mississippi': 'miss',
-      'southern california': 'usc', 'louisiana state': 'lsu',
-      'brigham young': 'byu', 'southern methodist': 'smu',
-      'texas christian': 'tcu', 'central florida': 'ucf',
-      'connecticut': 'uconn', 'pittsburgh': 'pitt',
-      'appalachian state': 'app', 'app state': 'app',
-      'miami (fl)': 'mia',
-    };
-    const resolvePollTeam = (school) => {
-      if (!school) return null;
-      const lower = school.toLowerCase();
-      const id = ALIASES[lower];
-      return id ? teams.find(t => t.id === id) : teams.find(t => t.name.toLowerCase() === lower);
-    };
-
-    const realRanks = {};
-    const basePoll = cfpPoll.isLoaded ? cfpPoll : apPoll;
-    basePoll.rankings?.forEach(e => {
-      const t = resolvePollTeam(e.school);
-      if (t && e.rank <= 25) realRanks[t.id] = e.rank;
-    });
-
-    // Accumulate records and track quality wins/losses
-    const stats = {};
-    teams.forEach(t => {
-      if (t.conf === 'FCS/Other') return;
-      stats[t.id] = {
-        ...t,
-        wins: 0, losses: 0,
-        rankedWins: [],   // ranks of ranked teams beaten
-        rankedLosses: [], // ranks of ranked teams lost to
-      };
-    });
-
-    schedule.forEach(game => {
-      const winnerId = results[game.id];
-      if (!winnerId) return;
-      const loserId = winnerId === game.home ? game.away : game.home;
-      const winT = stats[winnerId];
-      const lossT = stats[loserId];
-      if (winT) {
-        winT.wins++;
-        const oppRank = realRanks[loserId];
-        if (oppRank != null) winT.rankedWins.push(oppRank);
-      }
-      if (lossT) {
-        lossT.losses++;
-        const oppRank = realRanks[winnerId];
-        if (oppRank != null) lossT.rankedLosses.push(oppRank);
-      }
-    });
-
-    const scored = Object.values(stats).map(t => {
-      // 1. Poll momentum: existing rank gives head start
-      const currentRank = realRanks[t.id];
-      const momentum = currentRank ? (26 - currentRank) * 4 : 0;
-
-      // 2. Win value: each win + bonus for beating ranked teams
-      const winScore = t.wins * 10;
-      const qualityBonus = t.rankedWins.reduce((sum, rank) =>
-        sum + (26 - rank) * 2.5, 0);
-
-      // 3. Loss penalty: unranked losses hurt far more than ranked losses
-      const rankedLossCount = t.rankedLosses.length;
-      const unrankedLossCount = t.losses - rankedLossCount;
-      const lossPenalty = unrankedLossCount * 35 + rankedLossCount * 12;
-
-      // 4. Conference prestige scales the whole score
-      const prestige = CONF_PRESTIGE[t.conf] ?? 1.0;
-
-      const score = (momentum + winScore + qualityBonus - lossPenalty) * prestige;
-      return { ...t, projScore: score, currentRank };
-    });
-
-    return scored
-      .filter(t => t.wins > 0 && t.projScore > 0)
-      .sort((a, b) => b.projScore - a.projScore || b.wins - a.wins || b.rating - a.rating)
-      .slice(0, 25);
-  }, [teams, schedule, results]);
 
   // Trend indicator for AP Poll entries
   const Trend = ({ current, previous, hasPrevData, isNewEntry }) => {
@@ -264,71 +171,8 @@ function Poll({ teams, schedule, results }) {
           >
             AP Poll
           </button>
-          <button
-            onClick={() => setActiveTab('projected')}
-            className={`cursor-pointer flex-1 py-3 px-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
-              activeTab === 'projected' ? 'shadow-md' : 'text-slate-400 hover:text-slate-700 hover:bg-gray-50'
-            }`}
-            style={activeTab === 'projected' ? { backgroundColor: '#f5ce42', color: '#0f172a' } : {}}
-          >
-            Projected Poll
-          </button>
         </div>
       </div>
-
-      {/* --- PROJECTED POLL --- */}
-      {activeTab === 'projected' && (
-        <div className="max-w-4xl mx-auto px-6">
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 text-center mb-4">Projected based on your picks</p>
-
-          {/* Column headers */}
-          <div className="grid grid-cols-12 px-4 pb-2 text-[9px] font-black uppercase text-slate-400 tracking-widest">
-            <div className="col-span-1 text-center">#</div>
-            <div className="col-span-8">Team</div>
-            <div className="col-span-3 text-right">Record</div>
-          </div>
-
-          <div className="grid gap-2">
-            {projectedTop25.map((team, i) => (
-              <Link
-                to={`/team/${team.id}`}
-                key={team.id}
-                className="group bg-white hover:bg-gray-50 border border-gray-200 rounded-2xl p-3 md:p-4 grid grid-cols-12 items-center gap-2 transition-all shadow-sm hover:shadow-md hover:scale-[1.01]"
-              >
-                <div className="col-span-1 text-center">
-                  <span className="text-2xl font-black italic text-slate-900 group-hover:text-[#25bee8] transition-colors">
-                    {i + 1}
-                  </span>
-                </div>
-
-                <div className="col-span-8 flex items-center gap-3">
-                  {team.logo && (
-                    <div className="w-10 h-10 shrink-0">
-                      <img
-                        src={team.logo}
-                        alt={team.name}
-                        onError={e => { e.target.src = '/favicon.ico'; }}
-                        className="w-full h-full object-contain drop-shadow-sm group-hover:scale-110 transition-transform"
-                      />
-                    </div>
-                  )}
-                  <div className="w-1.5 h-8 rounded-full hidden sm:block" style={{ backgroundColor: team.color }} />
-                  <div className="min-w-0">
-                    <p className="text-sm md:text-base font-black uppercase tracking-tight text-slate-900 leading-none truncate">{team.name}</p>
-                    <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest">{team.conf}</span>
-                  </div>
-                </div>
-
-                <div className="col-span-3 text-right">
-                  <span className="text-xl md:text-2xl font-black text-slate-900 tabular-nums">
-                    {team.wins}<span className="text-slate-300 font-light mx-0.5">-</span>{team.losses}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* --- CFP / AP POLL --- */}
       {(activeTab === 'cfp' || activeTab === 'ap') && (

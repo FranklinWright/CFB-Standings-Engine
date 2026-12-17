@@ -259,9 +259,12 @@ function App() {
       const newResults = { ...prev, [gameId]: winnerId };
       
       if (typeof gameId === 'number') {
-        Object.keys(newResults).forEach(key => {
-          if (key.startsWith('cc_') || key.startsWith('p_') || key.startsWith('b_')) delete newResults[key];
-        });
+        const game = masterSchedule.find(g => g.id === gameId);
+        if (game && !game.bowl && !game.cfp) {
+          Object.keys(newResults).forEach(key => {
+            if (key.startsWith('cc_') || key.startsWith('p_') || key.startsWith('b_')) delete newResults[key];
+          });
+        }
       }
 
       if (typeof gameId === 'string' && gameId.startsWith('cc_')) {
@@ -270,7 +273,8 @@ function App() {
         });
       }
 
-      if (typeof gameId === 'string' && gameId.startsWith('p_r1_')) {
+      if ((typeof gameId === 'string' && gameId.startsWith('p_r1_')) ||
+          (typeof gameId === 'number' && [903, 904, 905, 906].includes(gameId))) {
         Object.keys(newResults).forEach(key => {
           if (key.startsWith('p_qf_') || key.startsWith('p_sf_') || key === 'p_nc') delete newResults[key];
         });
@@ -301,6 +305,8 @@ function App() {
         return;
       }
       if (isPastDate(game.date)) return; // don't simulate past games
+      if (game.cfp) return; // don't simulate CFP playoff games
+      if (typeof game.bowl === 'string') return; // don't simulate bowl games
       if (!newResults[game.id]) {
         const home = teams.find(t => t.id === game.home);
         const away = teams.find(t => t.id === game.away);
@@ -514,88 +520,57 @@ function App() {
     let bowlGames = [];
 
     if (ccgsComplete) {
-      const getChamp = (confNames) => confChamps.filter(c => confNames.includes(c.conf)).sort((a,b) => a.rank - b.rank)[0];
-      const power4Champs = [getChamp(['ACC']), getChamp(['Big Ten']), getChamp(['Big 12']), getChamp(['SEC'])].filter(Boolean);
-      const highestG6Champ = confChamps.filter(c => !['ACC', 'Big Ten', 'Big 12', 'SEC', 'Independent'].includes(c.conf)).sort((a,b) => a.rank - b.rank)[0];
+      // Official 2026 CFP committee selection — seeds are final
+      const OFFICIAL_CFP = [
+        { id: 'uga',  reason: 'Auto · SEC Champ' },
+        { id: 'utah', reason: 'Auto · Big 12 Champ' },
+        { id: 'nd',   reason: 'At-Large' },
+        { id: 'wake', reason: 'Auto · ACC Champ' },
+        { id: 'tex',  reason: 'At-Large' },
+        { id: 'tenn', reason: 'At-Large' },
+        { id: 'mia',  reason: 'At-Large' },
+        { id: 'byu',  reason: 'Auto · Pac-12 Champ' },
+        { id: 'ind',  reason: 'Auto · Big Ten Champ' },
+        { id: 'ttu',  reason: 'At-Large' },
+        { id: 'iowa', reason: 'At-Large' },
+        { id: 'bsu',  reason: 'At-Large' },
+      ];
 
-      const autoQualifiers = [...power4Champs, highestG6Champ].filter(Boolean).sort((a,b) => a.rank - b.rank);
-      const top4Champs = autoQualifiers.slice(0, 4);
-      const fifthChamp = autoQualifiers[4];
-
-      let remaining = stats.filter(t => !top4Champs.find(c => c.id === t.id) && (!fifthChamp || t.id !== fifthChamp.id));
-      let atLarges = [];
-      const nd = stats.find(t => t.id === 'nd');
-      
-      if (nd && nd.rank <= 12 && !remaining.slice(0, 7).find(t => t.id === 'nd')) {
-         atLarges.push(nd);
-         remaining = remaining.filter(t => t.id !== 'nd');
-         atLarges = [...atLarges, ...remaining.slice(0, 6)];
-      } else {
-         atLarges = remaining.slice(0, 7);
-      }
-
-      // All 12 qualifiers seeded strictly by overall rank — no automatic byes for conference champs
-      const field12 = [...top4Champs, ...(fifthChamp ? [fifthChamp] : []), ...atLarges];
-      seedsArray = field12.sort((a, b) => a.rank - b.rank);
-      seedsArray.forEach((t, i) => seedMap[t.id] = i + 1);
-
-      // Record why each team earned their seed
-      top4Champs.forEach(t => { seedReasons[t.id] = `Auto · ${t.conf} Champ`; });
-      if (fifthChamp) seedReasons[fifthChamp.id] = `Auto · Best G5 (${fifthChamp.conf})`;
-      atLarges.forEach(t => { seedReasons[t.id] = `At-Large`; });
-      const getSeed = (num) => seedsArray[num - 1];
+      seedsArray = OFFICIAL_CFP.map(entry => {
+        const team = stats.find(t => t.id === entry.id) || { id: entry.id, name: entry.id, wins: 0, losses: 0, conf: '', rating: 80 };
+        return { ...team };
+      });
+      seedsArray.forEach((t, i) => {
+        seedMap[t.id] = i + 1;
+        seedReasons[t.id] = OFFICIAL_CFP[i].reason;
+      });
 
       cfpGames = [
-        { id: 'p_r1_4', round: 1, name: 'First Round', detail: 'Campus Site', home: getSeed(8)?.id, away: getSeed(9)?.id },
-        { id: 'p_r1_1', round: 1, name: 'First Round', detail: 'Campus Site', home: getSeed(5)?.id, away: getSeed(12)?.id },
-        { id: 'p_r1_2', round: 1, name: 'First Round', detail: 'Campus Site', home: getSeed(6)?.id, away: getSeed(11)?.id },
-        { id: 'p_r1_3', round: 1, name: 'First Round', detail: 'Campus Site', home: getSeed(7)?.id, away: getSeed(10)?.id },
-        { id: 'p_qf_1', round: 2, name: 'Quarterfinal', detail: 'Bowl Game', home: getSeed(1)?.id, away: effectiveResults['p_r1_4'] || null },
-        { id: 'p_qf_4', round: 2, name: 'Quarterfinal', detail: 'Bowl Game', home: getSeed(4)?.id, away: effectiveResults['p_r1_1'] || null },
-        { id: 'p_qf_3', round: 2, name: 'Quarterfinal', detail: 'Bowl Game', home: getSeed(3)?.id, away: effectiveResults['p_r1_2'] || null },
-        { id: 'p_qf_2', round: 2, name: 'Quarterfinal', detail: 'Bowl Game', home: getSeed(2)?.id, away: effectiveResults['p_r1_3'] || null },
-        { id: 'p_sf_1', round: 3, name: 'Semifinal', detail: 'Bowl Game', home: effectiveResults['p_qf_1'] || null, away: effectiveResults['p_qf_4'] || null },
-        { id: 'p_sf_2', round: 3, name: 'Semifinal', detail: 'Bowl Game', home: effectiveResults['p_qf_3'] || null, away: effectiveResults['p_qf_2'] || null },
-        { id: 'p_nc', round: 4, name: 'National Championship', detail: 'Neutral Site', home: effectiveResults['p_sf_1'] || null, away: effectiveResults['p_sf_2'] || null }
+        { id: 903, round: 1, name: 'CFP First Round', detail: 'LaVell Edwards Stadium · Provo, UT', home: 'byu', away: 'ind' },
+        { id: 905, round: 1, name: 'CFP First Round', detail: 'Darrell K Royal Stadium · Austin, TX', home: 'tex', away: 'bsu' },
+        { id: 904, round: 1, name: 'CFP First Round', detail: 'Neyland Stadium · Knoxville, TN', home: 'tenn', away: 'iowa' },
+        { id: 906, round: 1, name: 'CFP First Round', detail: 'Hard Rock Stadium · Miami Gardens, FL', home: 'mia', away: 'ttu' },
+        { id: 'p_qf_1', round: 2, name: 'Chick-fil-A Peach Bowl', detail: 'Mercedes-Benz Stadium · Atlanta, GA', home: 'uga', away: effectiveResults[903] || null },
+        { id: 'p_qf_4', round: 2, name: 'Rose Bowl Game', detail: 'Rose Bowl Stadium · Pasadena, CA', home: 'wake', away: effectiveResults[905] || null },
+        { id: 'p_qf_3', round: 2, name: 'Goodyear Cotton Bowl Classic', detail: 'AT&T Stadium · Arlington, TX', home: 'nd', away: effectiveResults[904] || null },
+        { id: 'p_qf_2', round: 2, name: 'Vrbo Fiesta Bowl', detail: 'State Farm Stadium · Glendale, AZ', home: 'utah', away: effectiveResults[906] || null },
+        { id: 'p_sf_1', round: 3, name: 'Capital One Orange Bowl', detail: 'Hard Rock Stadium · Miami Gardens, FL', home: effectiveResults['p_qf_1'] || null, away: effectiveResults['p_qf_4'] || null },
+        { id: 'p_sf_2', round: 3, name: 'Allstate Sugar Bowl', detail: 'Caesars Superdome · New Orleans, LA', home: effectiveResults['p_qf_3'] || null, away: effectiveResults['p_qf_2'] || null },
+        { id: 'p_nc',   round: 4, name: 'CFP National Championship', detail: 'Allegiant Stadium · Las Vegas, NV', home: effectiveResults['p_sf_1'] || null, away: effectiveResults['p_sf_2'] || null },
       ];
 
-      const eligible = stats.filter(t => t.wins >= 6 && !seedsArray.find(s => s.id === t.id)).sort((a, b) => a.rank - b.rank);
-      const assignedBowls = new Set();
-      const getBowlTeam = (confs) => {
-        for (const conf of confs) {
-          const team = eligible.find(t => t.conf === conf && !assignedBowls.has(t.id));
-          if (team) { assignedBowls.add(team.id); return team; }
-        }
-        const fallback = eligible.find(t => !assignedBowls.has(t.id));
-        if (fallback) { assignedBowls.add(fallback.id); return fallback; }
-        return null;
-      };
-
-      const potentialBowls = [
-        { id: 'b_citrus', name: 'Citrus Bowl', detail: 'Orlando, Florida', home: getBowlTeam(['SEC']), away: getBowlTeam(['Big Ten', 'ACC']) },
-        { id: 'b_reliaquest', name: 'ReliaQuest Bowl', detail: 'Tampa, Florida', home: getBowlTeam(['SEC']), away: getBowlTeam(['Big Ten', 'ACC']) },
-        { id: 'b_poptarts', name: 'Pop-Tarts Bowl', detail: 'Orlando, Florida', home: getBowlTeam(['ACC']), away: getBowlTeam(['Big 12']) },
-        { id: 'b_alamo', name: 'Alamo Bowl', detail: 'San Antonio, Texas', home: getBowlTeam(['Big 12']), away: getBowlTeam(['Pac-12', 'SEC']) },
-        { id: 'b_gator', name: 'Gator Bowl', detail: 'Jacksonville, Florida', home: getBowlTeam(['SEC']), away: getBowlTeam(['ACC']) },
-        { id: 'b_texas', name: 'Texas Bowl', detail: 'Houston, Texas', home: getBowlTeam(['Big 12']), away: getBowlTeam(['SEC']) },
-        { id: 'b_musiccity', name: 'Music City Bowl', detail: 'Nashville, Tennessee', home: getBowlTeam(['SEC']), away: getBowlTeam(['Big Ten']) },
-        { id: 'b_lasvegas', name: 'Las Vegas Bowl', detail: 'Las Vegas, Nevada', home: getBowlTeam(['SEC']), away: getBowlTeam(['Pac-12', 'Big Ten']) },
-        { id: 'b_mayo', name: "Duke's Mayo Bowl", detail: 'Charlotte, North Carolina', home: getBowlTeam(['ACC']), away: getBowlTeam(['Big Ten']) },
-        { id: 'b_holiday', name: 'Holiday Bowl', detail: 'San Diego, California', home: getBowlTeam(['ACC']), away: getBowlTeam(['Pac-12', 'Big Ten']) },
-        { id: 'b_liberty', name: 'Liberty Bowl', detail: 'Memphis, Tennessee', home: getBowlTeam(['Big 12']), away: getBowlTeam(['SEC']) },
-        { id: 'b_sun', name: 'Sun Bowl', detail: 'El Paso, Texas', home: getBowlTeam(['ACC']), away: getBowlTeam(['Pac-12', 'Big Ten']) },
-        { id: 'b_pinstripe', name: 'Pinstripe Bowl', detail: 'Bronx, New York', home: getBowlTeam(['ACC']), away: getBowlTeam(['Big Ten']) },
-        { id: 'b_xbox', name: 'Xbox Bowl', detail: 'Frisco, Texas', home: getBowlTeam(['American']), away: getBowlTeam(['Big 12', 'ACC']) },
-        { id: 'b_fenway', name: 'Fenway Bowl', detail: 'Boston, Massachusetts', home: getBowlTeam(['ACC']), away: getBowlTeam(['American']) },
-        { id: 'b_gasparilla', name: 'Gasparilla Bowl', detail: 'Tampa, Florida', home: getBowlTeam(['SEC']), away: getBowlTeam(['American']) },
-        { id: 'b_armedforces', name: 'Armed Forces Bowl', detail: 'Fort Worth, Texas', home: getBowlTeam(['Big 12']), away: getBowlTeam(['American']) },
-        { id: 'b_puertorico', name: 'Puerto Rico Bowl', detail: 'Bayamón, Puerto Rico', home: getBowlTeam(['American']), away: getBowlTeam(['Independent', 'ACC']) },
-        { id: 'b_idaho', name: 'Famous Idaho Potato Bowl', detail: 'Boise, Idaho', home: getBowlTeam(['American']), away: getBowlTeam(['Big Ten', 'Big 12']) },
-      ];
-
-      bowlGames = potentialBowls
-        .filter(b => b.home && b.away)
-        .map(b => ({ ...b, home: b.home.id, away: b.away.id, round: 5, isBowl: true }));
+      // Pull real bowl games directly from masterSchedule (bowl string field, not CFP)
+      bowlGames = masterSchedule
+        .filter(g => typeof g.bowl === 'string' && !g.cfp)
+        .map(g => ({
+          id: g.id,
+          round: 5,
+          name: g.bowl,
+          detail: g.location || '',
+          home: g.home,
+          away: g.away,
+          isBowl: true,
+        }));
     }
 
     return { seeds: seedsArray, seedMap, seedReasons, confLeaders, teamRecords, games: [...ccGames, ...cfpGames, ...bowlGames], ccGames, cfpGames, bowlGames, ccgsComplete };
@@ -613,7 +588,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home teams={teams} schedule={masterSchedule} results={effectiveResults} liveResults={liveResultsData} />} />
             <Route path="/chain" element={<WinChain teams={teams} schedule={masterSchedule} liveResults={liveResultsData} />} />
-            <Route path="/poll" element={<Poll teams={teams} schedule={masterSchedule} results={effectiveResults} />} />
+            <Route path="/poll" element={<Poll teams={teams} />} />
             <Route path="/schedule" element={<Schedule teams={teams} schedule={masterSchedule} results={effectiveResults} onPick={handlePick} liveResults={liveResultsData} />} />
             <Route path="/standings" element={<ConferenceStandings teams={teams} schedule={masterSchedule} results={effectiveResults} />} />
             <Route path="/teams" element={<TeamsDirectory teams={teams} masterSchedule={masterSchedule} results={effectiveResults} onSimulate={runSimulation} />} />
