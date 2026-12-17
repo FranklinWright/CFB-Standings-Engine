@@ -174,6 +174,23 @@ function Home() {
             Start With Teams →
           </Link>
         </div>
+
+        {/* Quiz strip */}
+        <div className="mt-4 rounded-3xl bg-white border border-gray-200 shadow-sm px-8 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between gap-4 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, #8b5cf6 0%, transparent 60%)' }} />
+          <div className="relative z-10 text-center md:text-left">
+            <p className="text-[10px] font-black uppercase tracking-[0.4em] mb-1" style={{ color: '#8b5cf6', fontFamily: CONDENSED_FONT }}>Bonus Round</p>
+            <p className="text-slate-900 text-xl md:text-2xl" style={{ fontFamily: DISPLAY_FONT }}>Test Your Logo IQ.</p>
+            <p className="text-slate-500 text-sm mt-1 font-medium">Think you know every helmet in college football? Pick a conference and find out.</p>
+          </div>
+          <Link
+            to="/quiz"
+            className="relative z-10 shrink-0 px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs text-white shadow-md transition-all hover:opacity-90 hover:scale-105"
+            style={{ backgroundColor: '#8b5cf6' }}
+          >
+            Take the Quiz →
+          </Link>
+        </div>
       </div>
     </div>
   );

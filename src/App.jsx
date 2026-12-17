@@ -29,6 +29,7 @@ import NotFound from './pages/NotFound';
 import Schedule from './pages/Schedule';
 import GamePage from './pages/GamePage';
 import WinChain from './pages/WinChain';
+import LogoQuiz from './pages/LogoQuiz';
 
 /**
  * ScrollToTop Component
@@ -588,6 +589,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home teams={teams} schedule={masterSchedule} results={effectiveResults} liveResults={liveResultsData} />} />
             <Route path="/chain" element={<WinChain teams={teams} schedule={masterSchedule} liveResults={liveResultsData} />} />
+            <Route path="/quiz" element={<LogoQuiz teams={teams} schedule={masterSchedule} results={effectiveResults} />} />
             <Route path="/poll" element={<Poll teams={teams} />} />
             <Route path="/schedule" element={<Schedule teams={teams} schedule={masterSchedule} results={effectiveResults} onPick={handlePick} liveResults={liveResultsData} />} />
             <Route path="/standings" element={<ConferenceStandings teams={teams} schedule={masterSchedule} results={effectiveResults} />} />
